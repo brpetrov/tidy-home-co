@@ -1,0 +1,35 @@
+---
+import { site } from "../data/site";
+import { base } from "../lib/url";
+import Icon from "./Icon.astro";
+---
+
+<!-- Deliberately different header pattern: announcement strip + centered brand +
+     text-only nav. No CTA button up here — the quote card and sticky bar do that job. -->
+<div class="bg-brand-900 text-center text-sm text-white">
+  <div class="mx-auto flex max-w-6xl items-center justify-center gap-2 px-4 py-2">
+    <Icon name="map-pin" size={15} class="text-sun-300" />
+    Serving {site.areas[0]}, {site.areas[1]}, {site.areas[2]} &amp; around — free instant quotes
+  </div>
+</div>
+
+<header class="border-b border-brand-100 bg-white">
+  <div class="mx-auto max-w-6xl px-4 pb-4 pt-6 text-center">
+    <a href={base} class="inline-flex items-center gap-2.5 font-display text-3xl font-bold text-brand-900">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-500 text-white">
+        <Icon name="sparkles" size={22} />
+      </span>
+      The Tidy Home <span class="text-brand-500">Co.</span>
+    </a>
+
+    <nav class="mt-4 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[15px] font-medium text-muted">
+      <a href="#quote" class="transition-colors hover:text-brand-600">Instant quote</a>
+      <a href="#included" class="transition-colors hover:text-brand-600">What's included</a>
+      <a href="#slot" class="transition-colors hover:text-brand-600">Pick your slot</a>
+      <a href="#reviews" class="transition-colors hover:text-brand-600">Reviews</a>
+      <a href={site.phoneHref} class="inline-flex items-center gap-1.5 text-brand-700 transition-colors hover:text-brand-600">
+        <Icon name="phone" size={15} /> {site.phoneDisplay}
+      </a>
+    </nav>
+  </div>
+</header>

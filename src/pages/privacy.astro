@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title={`Privacy Policy | ${site.fullName}`} description="How we handle your data.">
+  <Header />
+  <main class="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
+    <h1 class="text-4xl text-brand-900">Privacy Policy</h1>
+    <div class="mt-8 space-y-6 text-muted">
+      <p>
+        {site.fullName} respects your privacy. This policy explains what we collect when you use
+        this website and how we use it.
+      </p>
+
+      <div>
+        <h2 class="text-2xl text-brand-900">What we collect</h2>
+        <p class="mt-2">
+          If you send an enquiry through our form, we receive the details you provide (name,
+          phone, postcode area, your quote and chosen slot) so we can reply and confirm your
+          booking. We use them for nothing else.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl text-brand-900">Cookies</h2>
+        <p class="mt-2">
+          We don't use tracking or advertising cookies. The quote calculator and slot picker run
+          entirely in your browser — nothing is stored or sent until you submit the form.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl text-brand-900">Your rights</h2>
+        <p class="mt-2">
+          You can ask what data we hold about you, or ask us to delete it, at any time — call
+          {site.phoneDisplay} or email {site.email}.
+        </p>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,157 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<section class="relative overflow-hidden">
+  <div
+    class="pointer-events-none absolute inset-0 opacity-70 [background-image:radial-gradient(55%_60%_at_80%_10%,rgba(12,159,216,0.14),transparent_70%)]"
+  >
+  </div>
+
+  <div class="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-2 lg:gap-14">
+    <div>
+      <h1 class="text-4xl leading-[1.08] text-brand-900 sm:text-5xl lg:text-[3.4rem]">
+        A properly clean home, <span class="text-brand-500">every single week.</span>
+      </h1>
+      <p class="mt-5 max-w-md text-lg leading-relaxed text-muted">
+        Friendly local cleaners for busy households across Batley &amp; Dewsbury. Same cleaner
+        every time, our own products, no contracts — just a home that stays lovely.
+      </p>
+
+      <ul class="mt-7 space-y-3">
+        {
+          [
+            "DBS-checked, fully insured cleaners",
+            "The same familiar face every visit",
+            "All products & equipment included",
+            "No contract — pause or cancel any time",
+          ].map((point) => (
+            <li class="flex items-center gap-3 font-medium text-ink">
+              <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-500 text-white">
+                <Icon name="check" size={14} />
+              </span>
+              {point}
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-7 flex items-center gap-2 text-sm text-muted">
+        <Icon name="arrow-right" size={16} class="text-sun-500" />
+        Prices from <b class="text-ink">£16/hour</b> — try the calculator, it takes 10 seconds.
+      </p>
+    </div>
+
+    <!-- The showcase: a live quote calculator IS the hero image. -->
+    <div id="quote" class="scroll-mt-24">
+      <div class="rounded-card border-2 border-brand-100 bg-white p-6 shadow-[0_18px_50px_-20px_rgba(12,159,216,0.35)] sm:p-8">
+        <p class="flex items-center gap-2 font-display text-xl font-bold text-brand-900">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-sun-100 text-sun-500">
+            <Icon name="sparkles" size={18} />
+          </span>
+          Your instant quote
+        </p>
+
+        <div class="mt-5 grid gap-4">
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-ink">Bedrooms</span>
+            <select id="qc-bed" class="w-full rounded-xl border border-brand-200 bg-paper px-4 py-3 font-medium text-ink outline-none focus:border-brand-500">
+              <option value="1">1 bedroom</option>
+              <option value="2" selected>2 bedrooms</option>
+              <option value="3">3 bedrooms</option>
+              <option value="4">4 bedrooms</option>
+              <option value="5">5+ bedrooms</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-ink">Bathrooms</span>
+            <select id="qc-bath" class="w-full rounded-xl border border-brand-200 bg-paper px-4 py-3 font-medium text-ink outline-none focus:border-brand-500">
+              <option value="1" selected>1 bathroom</option>
+              <option value="2">2 bathrooms</option>
+              <option value="3">3+ bathrooms</option>
+            </select>
+          </label>
+          <div>
+            <span class="mb-1.5 block text-sm font-semibold text-ink">How often?</span>
+            <div id="qc-freq" class="grid grid-cols-3 gap-2" role="group" aria-label="Cleaning frequency">
+              <button type="button" data-freq="weekly" class="qc-freq-btn rounded-xl border-2 border-brand-500 bg-brand-50 px-2 py-2.5 text-sm font-bold text-brand-700" aria-pressed="true">Weekly</button>
+              <button type="button" data-freq="fortnightly" class="qc-freq-btn rounded-xl border-2 border-brand-100 px-2 py-2.5 text-sm font-bold text-muted" aria-pressed="false">Fortnightly</button>
+              <button type="button" data-freq="oneoff" class="qc-freq-btn rounded-xl border-2 border-brand-100 px-2 py-2.5 text-sm font-bold text-muted" aria-pressed="false">One-off deep</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex items-end justify-between rounded-xl bg-brand-900 px-5 py-4 text-white">
+          <div>
+            <p class="text-xs uppercase tracking-wide text-brand-200">Estimated price</p>
+            <p class="font-display text-4xl font-bold"><span id="qc-price">£54</span><span class="text-lg font-semibold text-brand-200"> / visit</span></p>
+          </div>
+          <p id="qc-meta" class="pb-1 text-right text-sm text-brand-200">about 3 hrs</p>
+        </div>
+
+        <a
+          href="#slot"
+          class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-sun-400 px-6 py-3.5 font-display text-lg font-bold text-brand-900 transition-colors hover:bg-sun-300"
+        >
+          Lovely — pick my slot
+          <Icon name="arrow-down" size={18} />
+        </a>
+        <p class="mt-3 text-center text-xs text-muted">
+          Instant estimate, confirmed after a quick chat. No obligation.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var bed = document.getElementById("qc-bed");
+    var bath = document.getElementById("qc-bath");
+    var priceEl = document.getElementById("qc-price");
+    var metaEl = document.getElementById("qc-meta");
+    var btns = Array.prototype.slice.call(document.querySelectorAll(".qc-freq-btn"));
+    var freq = "weekly";
+    var RATE = 16;
+
+    function calc() {
+      var hours = 2 + (Number(bed.value) - 1) * 0.5 + (Number(bath.value) - 1) * 0.5;
+      var price, meta;
+      if (freq === "oneoff") {
+        hours = Math.max(hours * 1.8, 4);
+        price = Math.round(hours * (RATE + 2));
+        meta = "about " + (Math.round(hours * 2) / 2) + " hrs, one-off";
+      } else {
+        var mult = freq === "fortnightly" ? 1.15 : 1;
+        price = Math.round(hours * RATE * mult);
+        meta = "about " + (Math.round(hours * 2) / 2) + " hrs, " + freq;
+      }
+      priceEl.textContent = "£" + price;
+      metaEl.textContent = meta;
+      // Feed the enquiry form's hidden summary field, if present.
+      var summary = document.getElementById("form-quote");
+      if (summary) {
+        summary.value =
+          bed.options[bed.selectedIndex].text + ", " +
+          bath.options[bath.selectedIndex].text + ", " + freq +
+          " — estimated £" + price + "/visit (" + meta + ")";
+      }
+    }
+
+    btns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        freq = btn.getAttribute("data-freq");
+        btns.forEach(function (b) {
+          var active = b === btn;
+          b.setAttribute("aria-pressed", String(active));
+          b.className = "qc-freq-btn rounded-xl border-2 px-2 py-2.5 text-sm font-bold " +
+            (active ? "border-brand-500 bg-brand-50 text-brand-700" : "border-brand-100 text-muted");
+        });
+        calc();
+      });
+    });
+    bed.addEventListener("change", calc);
+    bath.addEventListener("change", calc);
+    calc();
+  })();
+</script>

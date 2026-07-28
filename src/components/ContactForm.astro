@@ -1,0 +1,78 @@
+---
+import { site } from "../data/site";
+import Icon from "./Icon.astro";
+---
+
+<section id="contact" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+  <div class="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-14">
+    <div>
+      <h2 class="text-3xl text-brand-900 sm:text-4xl">Lock it in</h2>
+      <p class="mt-4 text-lg leading-relaxed text-muted">
+        Your quote and slot come through with this form — we'll ring you back the same day
+        to say hello and confirm everything. Prefer to talk first?
+      </p>
+      <a
+        href={site.phoneHref}
+        class="mt-6 inline-flex items-center gap-3 rounded-card bg-brand-500 px-6 py-4 font-display text-xl font-bold text-white transition-colors hover:bg-brand-600"
+      >
+        <Icon name="phone" size={22} />
+        {site.phoneDisplay}
+      </a>
+
+      <ul class="mt-8 space-y-3 text-muted">
+        <li class="flex items-center gap-2"><Icon name="clock" size={17} class="text-brand-500" /> Mon–Fri 8–6 · Sat 9–4</li>
+        <li class="flex items-center gap-2"><Icon name="map-pin" size={17} class="text-brand-500" /> {site.areas.join(" · ")}</li>
+        <li class="flex items-center gap-2"><Icon name="shield" size={17} class="text-brand-500" /> DBS-checked · fully insured · references happily given</li>
+      </ul>
+    </div>
+
+    <form
+      action="https://api.web3forms.com/submit"
+      method="POST"
+      class="rounded-card border-2 border-brand-100 bg-white p-6 sm:p-8"
+    >
+      <input type="hidden" name="access_key" value={site.web3formsKey} />
+      <input type="hidden" name="subject" value="New enquiry from The Tidy Home Co. website" />
+      <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+      <!-- Filled by the quote calculator and slot picker -->
+      <input type="hidden" name="quote" id="form-quote" />
+      <input type="hidden" name="slot" id="form-slot" />
+
+      <p id="form-slot-echo" class="mb-4 hidden rounded-lg bg-brand-50 px-3 py-2 text-sm font-semibold text-brand-700 [&:not(:empty)]:block"></p>
+
+      <div class="grid gap-4">
+        <label class="block">
+          <span class="mb-1 block text-sm font-semibold text-ink">Your name</span>
+          <input type="text" name="name" required
+            class="w-full rounded-xl border border-brand-200 bg-paper px-4 py-3 text-ink outline-none focus:border-brand-500 focus:bg-white" />
+        </label>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="mb-1 block text-sm font-semibold text-ink">Phone</span>
+            <input type="tel" name="phone" required
+              class="w-full rounded-xl border border-brand-200 bg-paper px-4 py-3 text-ink outline-none focus:border-brand-500 focus:bg-white" />
+          </label>
+          <label class="block">
+            <span class="mb-1 block text-sm font-semibold text-ink">Postcode area</span>
+            <input type="text" name="postcode" placeholder="e.g. WF17"
+              class="w-full rounded-xl border border-brand-200 bg-paper px-4 py-3 text-ink outline-none placeholder:text-muted/60 focus:border-brand-500 focus:bg-white" />
+          </label>
+        </div>
+        <label class="block">
+          <span class="mb-1 block text-sm font-semibold text-ink">Anything we should know? <span class="font-normal text-muted">(optional)</span></span>
+          <textarea name="message" rows="3"
+            placeholder="Pets, parking, a key-safe, the oven that needs a miracle…"
+            class="w-full rounded-xl border border-brand-200 bg-paper px-4 py-3 text-ink outline-none placeholder:text-muted/60 focus:border-brand-500 focus:bg-white"></textarea>
+        </label>
+        <button
+          type="submit"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-sun-400 px-6 py-3.5 font-display text-lg font-bold text-brand-900 transition-colors hover:bg-sun-300"
+        >
+          Send my quote &amp; slot
+          <Icon name="arrow-right" size={18} />
+        </button>
+        <p class="text-center text-xs text-muted">We only use your details to reply — no lists, no spam.</p>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts (loaded via BaseLayout → this file) */
+@import "@fontsource/quicksand/500.css";
+@import "@fontsource/quicksand/600.css";
+@import "@fontsource/quicksand/700.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/700.css";
+
+/*
+  DESIGN TOKENS — the single reskin point for this site.
+  Fresh, crisp, checklist-style cleaning company. Fifth mood in the demo set:
+  white/sky blue + sunshine yellow, rounded and friendly — nothing like the
+  navy plumber, dark barber, cream florist or teal studio.
+*/
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand: clear-day sky blue */
+  --color-brand-50: #eef8fd;
+  --color-brand-100: #d8effa;
+  --color-brand-200: #b0dff4;
+  --color-brand-300: #7ccbec;
+  --color-brand-500: #0c9fd8;
+  --color-brand-600: #0a85b5;
+  --color-brand-700: #0b6e96;
+  --color-brand-900: #0e3a4d;
+
+  /* Accent: sunshine yellow */
+  --color-sun-100: #fff3d6;
+  --color-sun-300: #ffd166;
+  --color-sun-400: #ffc23c;
+  --color-sun-500: #f5a623;
+
+  /* Surfaces + text */
+  --color-paper: #f6fbfe;
+  --color-ink: #143246;
+  --color-muted: #55707f;
+
+  --radius-card: 1.1rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+}

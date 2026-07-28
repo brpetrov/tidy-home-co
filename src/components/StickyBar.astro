@@ -1,0 +1,24 @@
+---
+import { site } from "../data/site";
+import Icon from "./Icon.astro";
+---
+
+<!-- Mobile-only sticky action bar — replaces the usual top-right CTA button. -->
+<div class="fixed inset-x-0 bottom-0 z-50 border-t border-brand-100 bg-white/95 backdrop-blur md:hidden">
+  <div class="mx-auto grid max-w-6xl grid-cols-2 gap-2 px-3 py-2.5">
+    <a
+      href="#quote"
+      class="inline-flex items-center justify-center gap-2 rounded-full bg-sun-400 px-4 py-3 font-display text-base font-bold text-brand-900"
+    >
+      <Icon name="sparkles" size={18} />
+      Get my price
+    </a>
+    <a
+      href={site.phoneHref}
+      class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-500 px-4 py-3 font-display text-base font-bold text-brand-700"
+    >
+      <Icon name="phone" size={18} />
+      Call us
+    </a>
+  </div>
+</div>
